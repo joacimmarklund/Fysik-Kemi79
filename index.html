@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#083344">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kemi &amp; fysik 7–9">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Naturvetenskapens hjältar – Kemi och fysik åk 7–9</title>
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 10%,#155e75 0%,#083344 45%,#020617 100%);color:#fff;min-height:520px;padding:56px 0 40px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 20%,#fff8,transparent),radial-gradient(1px 1px at 70% 30%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff7,transparent),radial-gradient(1px 1px at 85% 75%,#fff5,transparent),radial-gradient(1px 1px at 55% 55%,#fff4,transparent),radial-gradient(1.5px 1.5px at 25% 60%,#fff6,transparent);pointer-events:none}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:0 0 .2em;letter-spacing:-.02em;position:relative;z-index:2;text-shadow:0 4px 30px #000a}
+.hero .under{font-size:1.2rem;max-width:620px;color:#a5f3fc;position:relative;z-index:2}
+.hero .cta{position:relative;z-index:2;margin-top:18px}
+.hero .cta .knapp{font-size:1.05rem;padding:12px 20px}
+#flyt{position:absolute;inset:0;z-index:1}
+.flytformel{position:absolute;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#cffafe;border-radius:12px;padding:6px 12px;font-size:1.05rem;cursor:pointer;animation:sva 9s ease-in-out infinite alternate;backdrop-filter:blur(2px);transition:background .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.flytformel:hover,.flytformel.lyser{background:rgba(250,204,21,.25);border-color:#facc15;color:#fff;box-shadow:0 0 24px #facc1588;z-index:5}
+@keyframes sva{0%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(14px,-18px) rotate(1deg)}100%{transform:translate(-10px,12px) rotate(2deg)}}
+.tidslinje{display:flex;justify-content:space-between;color:#64748b;font-size:.85rem;margin:28px 0 6px;border-bottom:3px solid #cbd5e1;padding-bottom:4px}
+#galleri{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.hkort{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;background:#fff;border:1px solid var(--linje);border-radius:16px;padding:16px 10px 14px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--skugga);transition:transform .2s,box-shadow .2s,border-color .2s}
+.hkort:hover,.hkort.lyser{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 12px 30px rgba(49,46,129,.18);border-color:#5eead4}
+.hkort svg{transition:transform .3s}
+.hkort:hover svg{transform:scale(1.06) rotate(-3deg)}
+.hnamn{font-weight:700;font-size:1.05rem;margin-top:4px}
+.har{color:#64748b;font-size:.85rem}
+.hkortt{font-size:.88rem;color:#334155}
+.hform{margin-top:6px;font-size:.92rem;color:#134e4a;background:#f0fdfa;border-radius:8px;padding:4px 8px;max-width:100%;overflow:hidden}
+dialog#dialog{border:none;border-radius:18px;max-width:780px;width:94vw;max-height:92vh;padding:0;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog#dialog::backdrop{background:rgba(15,23,42,.65)}
+.dram{padding:22px 26px 26px;position:relative}
+.dhuvud{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dform{font-size:1.25rem;color:#134e4a}
+.dknappar{position:sticky;top:0;display:flex;justify-content:space-between;background:#fff;padding:10px 14px;border-bottom:1px solid var(--linje);z-index:3}
+.minimods{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.minimod{display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:12px;padding:12px;text-decoration:none;color:inherit;box-shadow:var(--skugga);border:1px solid var(--linje)}
+.minimod:hover{transform:translateY(-2px)}
+.minimod small{color:#64748b}
+#spel{background:linear-gradient(135deg,#f0fdfa,#fdf4ff);border-radius:16px;padding:18px 22px;border:1px solid #e0e7ff}
+.spelform{font-size:1.5rem;color:#134e4a}
+.spelinfo{color:#64748b;font-size:.9rem}
+.spelalt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.spelknapp{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:6px 10px;cursor:pointer;font:inherit;text-align:left}
+.spelknapp:hover:not(:disabled){border-color:#14b8a6}
+.spelknapp.ratt{border-color:#16a34a;background:#dcfce7}
+.spelknapp.fel{border-color:#dc2626;background:#fee2e2}
+.spelsvar{margin-top:10px;min-height:1.5em}
+@media (max-width:800px){.flytformel{font-size:.78rem;padding:3px 7px;opacity:.55}.hero{min-height:560px}.hero .wrap{background:rgba(11,16,32,.55);border-radius:16px;padding-top:12px;padding-bottom:12px}}
+@media (prefers-reduced-motion:reduce){.flytformel{animation:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div id="flyt"></div>
+  <div class="wrap">
+    <h1>Naturvetenskapens hjältar</h1>
+    <p class="under">Möt sexton forskare inom kemi och fysik – från Arkimedes till Marie Curie. Klicka på en formel eller ett porträtt och prova själv!</p>
+    <div class="cta"><a class="knapp" href="kurs.html">Starta kursen →</a> <a class="knapp ljus" href="#spelet">Spela "Vem är vem?"</a> <a class="knapp ljus" href="periodiska.html">Periodiska systemet</a> <button class="knapp gron installera" type="button" hidden onclick="installeraApp()">📲 Installera appen</button></div>
+  </div>
+</section>
+<main class="wrap">
+  <h2>Genom historien</h2>
+  <p>Kemi och fysik har vuxit fram genom att människor har ställt frågor, gjort försök och ändrat sina modeller när verkligheten visade något annat. Korten är sorterade i tidsordning.</p>
+  <div class="tidslinje"><span>250 f.Kr.</span><span>1000</span><span>1600</span><span>1750</span><span>1850</span><span>1950</span></div>
+  <div id="galleri"></div>
+
+  <h2 id="spelet">Vem är vem?</h2>
+  <p>Vilken forskare hör formeln till? Tio frågor – hur många klarar du?</p>
+  <div id="spel"></div>
+
+  <h2>Kursen</h2>
+  <p>Kursen <b>Kemi och fysik åk 7–9</b> har 38 interaktiva lektioner i nio moduler och täcker det centrala innehållet i Lgr22 för båda ämnena på högstadiet.</p>
+  <div class="minimods" id="modguide"></div>
+  <p style="margin-top:18px"><a class="knapp" href="kurs.html">Till kursöversikten →</a> <a class="knapp ljus" href="larare.html">För lärare</a></p>
+</main>
+
+<dialog id="dialog" aria-label="Forskare">
+  <div class="dknappar"><span><button class="knapp ljus liten" id="foreg" type="button">← Föregående</button> <button class="knapp ljus liten" id="nast" type="button">Nästa →</button></span><button class="knapp ljus liten" id="stang" type="button" aria-label="Stäng">✕ Stäng</button></div>
+  <div class="dram" id="dinnehall"></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="app.js"></script>
+<script src="kurs.js"></script>
+<script src="hjaltar.js"></script>
+<script>byggStartsida();</script>
+</body>
+</html>
